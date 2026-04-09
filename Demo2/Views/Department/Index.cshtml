@@ -1,0 +1,126 @@
+﻿@model IEnumerable<DepartmentResponse>
+@{
+    ViewData["Title"] = "Index";
+   
+}
+
+@* <div class="alert-info"> *@
+
+@* @ViewData["Message"] *@
+
+@* </div> *@
+
+
+
+
+
+@* <div class="m-3">  *@
+@*     <form class="row justify-content-center" asp-action="Index" method="get">  *@
+@*          <div class="col-md-8 mb-2">  *@
+@*              <input class="form-control" type="text" name="SearchValue" placeholder="Search By Name" />  *@
+@*          </div>  *@
+@*          <div class="col-md-4">  *@
+@*              <input class="btn btn-outline-dark w-100" type="submit" value="Search" />  *@
+@*         </div>  *@
+@*      </form> *@
+@*  </div> *@
+
+<div id="toastContainer" style="position: fixed; bottom: 20px; right: 20px; z-index: 9999;">
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="toast align-items-center text-white bg-success border-0 show fade" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+            <div class="d-flex">
+                <div class="toast-body">
+                    @TempData["Message"]
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="toast align-items-center text-white bg-danger border-0 show fade" role="alert" aria-live="assertive" aria-atomic="true" data-bs-delay="3000">
+            <div class="d-flex">
+                <div class="toast-body">
+                    @TempData["Error"]
+                </div>
+                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+            </div>
+        </div>
+    }
+</div>
+
+<script>
+    window.addEventListener('DOMContentLoaded', (event) => {
+        var toastElList = [].slice.call(document.querySelectorAll('.toast'))
+        var toastList = toastElList.map(function (toastEl) {
+            var toast = new bootstrap.Toast(toastEl)
+            toast.show();
+            return toast;
+        })
+    });
+</script>
+
+
+
+
+<h1>All Department</h1>
+<br />
+<br />
+ <a class="btn btn-warning" asp-action="Create">Create Department</a> 
+@* <button type="button" class="btn btn-warning" fdprocessedid="nttvm" asp-action="Create">Create Department</button> *@
+<br />
+@if(Model.Count()>0)
+{
+
+    <table class="table table-hover">
+
+        <thead class="text-center">
+                <tr>
+                    <th scope="col"> @Html.DisplayNameFor(d=>d.Code)  </th>
+                    <th scope="col"> @Html.DisplayNameFor(d => d.Name) </th>
+                    <th scope="col"> @Html.DisplayNameFor(d => d.Description)  </th>
+                    <th scope="col"> @Html.DisplayNameFor(d => d.CreateOn)  </th>
+                    <th scope="col"> Details  </th>
+                    <th scope="col"> Update  </th>
+                    <th scope="col"> Edit  </th>
+                </tr>
+            </thead>
+
+            <tbody class="text-center">
+            @foreach (var dept in Model)
+            {
+                <tr class="table-warning">
+                    <td> @dept.Code </td>
+                    <td> @dept.Name </td>
+                    <td> @dept.Description </td>
+                    <td> @dept.CreateOn </td>
+
+                    @if (dept.Id != null)
+                    {
+                        <partial name="_ButtonsViewPartial" model="dept.Id.ToString()" />
+                    }
+
+
+
+
+
+
+                  </tr>
+            }
+            </tbody>
+     
+        </table>
+
+
+    
+}
+else
+{
+    <div class=" alert alert-info mt-4">
+        <h2> No Department Found </h2>
+    </div>
+}
+

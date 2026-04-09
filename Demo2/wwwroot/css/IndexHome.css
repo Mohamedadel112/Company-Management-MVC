@@ -1,0 +1,55 @@
+﻿<style >
+/* الوضع الافتراضي (Light Mode) */
+body {
+    background-color: #f8f9fa;
+    color: #343a40;
+}
+
+.navbar {
+    background-color: #343a40;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand, .nav-link {
+    color: #f8f9fa;
+    font-weight: bold;
+}
+
+.navbar-toggler-icon {
+    background-color: #f8f9fa;
+}
+
+.btn-link {
+    color: #ff3b3b;
+    text-decoration: none;
+}
+
+    .btn-link:hover {
+        color: #f44336;
+    }
+
+/* وضع الـ Dark Mode */
+body.dark-mode {
+    background-color: #212529;
+    color: #f8f9fa;
+}
+
+    body.dark-mode .navbar {
+        background-color: #343a40;
+    }
+
+    body.dark-mode .navbar-brand,
+    body.dark-mode .nav-link {
+        color: #dcdcdc;
+    }
+
+    body.dark-mode .btn-link {
+        color: #ff3b3b;
+    }
+
+/* زر الـ Dark Mode */
+.btn-link {
+    font-size: 1.5rem;
+}
+
+</style >

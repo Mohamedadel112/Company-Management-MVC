@@ -1,0 +1,20 @@
+﻿@model DepartmentDetailsResponse
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1 class=" my-5 w-75 m-auto">Department Details</h1>
+
+<partial name="Partial/Details_Delete_ViewPartial" />
+
+
+<div class="mt-4">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-success">Edit</a>
+    <a asp-action="Index" class="btn btn-dark">Back to List</a>
+</div>
+
+
+
+
+
+

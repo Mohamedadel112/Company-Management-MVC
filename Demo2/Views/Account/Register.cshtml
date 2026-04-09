@@ -1,0 +1,46 @@
+﻿@model RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+
+
+<div class="main-agileinfo">
+	<div class="agileits-top">
+		<div class="text-danger" asp-validation-summary="All"></div>
+		<form asp-action="Register" method="post">
+			<input type="text" asp-for="Fname" class="custom-input" placeholder="Enter First Name" required />
+			<span asp-validation-for="Fname" class="text-danger"></span>
+			<br />
+			<input type="text" asp-for="Lname" class="custom-input" placeholder="Enter Last Name" required />
+			<span asp-validation-for="Lname" class="text-danger"></span>
+			<br />
+			<input type="text" asp-for="Email" class="custom-input" placeholder="Enter Email" required />
+			<span asp-validation-for="Email" class="text-danger"></span>
+			<br />
+			<input type="text" asp-for="Password" class="custom-input" placeholder="Enter Password" required />
+			<span asp-validation-for="Password" class="text-danger"></span>
+			<br />
+			<input type="text" asp-for="ConfirmPassword" class="custom-input" placeholder="Enter Confirm Password" required />
+			<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+			<br />
+			<div class="wthree-text">
+				<label class="anim">
+					<input asp-for="IsAgree" class="checkbox" />
+					<span>I Agree To The Terms & Conditions</span>
+				</label>
+				<div class="clear"> </div>
+			</div>
+			<br />
+			<button type="submit" class="custom-btn">Signin</button>
+		</form>
+			<br />
+		<p>You have an Account? <a asp-action="Login"> Login Now!</a></p>
+	</div>
+</div>
+
+@section ValidationScript {
+	<partial name="_ValidationScriptsPartial" />
+}

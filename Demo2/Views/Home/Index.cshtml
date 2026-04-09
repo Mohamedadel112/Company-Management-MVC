@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+
+
+<div class="container text-center animate__animated animate__fadeIn" style="background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); padding: 6rem 3rem; border-radius: 12px; box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); margin-top: 50px;">
+    <!-- عنوان -->
+    <h1 class="display-4 animate__animated animate__fadeInDown" style="color: #ffffff; font-weight: 700; margin-bottom: 2rem; font-size: 2.5rem;">
+        Welcome to Our Company
+    </h1>
+
+    <!-- نص تعريفي -->
+    <p class="animate__animated animate__fadeInUp" style="color: #e0e6ed; font-size: 1.2rem; max-width: 650px; margin: 0 auto 3rem;">
+        Delivering innovative solutions that exceed expectations. Join us on a journey of excellence and success.
+    </p>
+
+    <!-- رابط لمزيد من المعلومات -->
+    <p class="animate__animated animate__fadeInUp" style="color: #b3c6e0; font-size: 1.1rem;">
+        Learn about
+        <a href="https://learn.microsoft.com/aspnet/core" style="color: #66c0f4; text-decoration: none; font-weight: 500; border-bottom: 1px solid #66c0f4; padding-bottom: 2px; transition: all 0.3s ease; position: relative;">
+            building Web apps with ASP.NET Core
+        </a>.
+    </p>
+
+ 
+</div>
+
+<style>
+    /* إعدادات لـ Hover Effect */
+    a:hover {
+        color: #4a90e2 !important;
+        border-bottom: 2px solid #4a90e2 !important;
+    }
+
+    button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* إضافة تأثير الـ Dark Mode عندما يكون مفعل */
+    body.dark-mode .btn-primary {
+        background-color: #333 !important;
+        border: 1px solid #444;
+    }
+
+    body.dark-mode a {
+        color: #99c4f0 !important;
+    }
+</style>
+

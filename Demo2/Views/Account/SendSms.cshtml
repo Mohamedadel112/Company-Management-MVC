@@ -1,0 +1,30 @@
+﻿@model ForgetPasswordVm
+
+@{
+    ViewData["Title"] = "SendSms";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+@* <h2>Send SMS To Your Phone</h2> *@
+
+
+<div class="main-agileinfo">
+    <div class="agileits-top">
+        <div class="text-danger" asp-validation-summary="All"></div>
+<form asp-action="SendSms" method="post">
+    <div class="form-group">
+        <label asp-for="Email">Enter Your Email</label>
+        <input asp-for="Email" class="form-control" placeholder="Enter Your Email" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-2">Send SMS</button>
+</form>
+</div>
+</div>
+
+
+
+@section ValidationScript {
+    <partial name="_ValidationScriptsPartial" />
+}

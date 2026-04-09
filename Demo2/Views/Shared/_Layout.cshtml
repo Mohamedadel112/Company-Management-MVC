@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+      
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Demo2</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Demo2.styles.css" asp-append-version="true" />
+    <link href="~/css/custom.css" rel="stylesheet" />
+    <link href="~/css/indexhome.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magic/1.1.0/magic.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" /> 
+   
+    
+
+</head>
+<body>
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-dark border-bottom box-shadow mb-3 animate__animated animate__fadeInDown" id="navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand text-light" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="animate__animated animate__zoomIn">Demo2</span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link text-light animate__animated animate__fadeIn" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light animate__animated animate__fadeIn" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light animate__animated animate__fadeIn" asp-area="" asp-controller="Department" asp-action="Index">Departments</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light animate__animated animate__fadeIn" asp-area="" asp-controller="Employee" asp-action="Index">Employees</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light animate__animated animate__fadeIn" asp-area="" asp-controller="User" asp-action="Index">Users</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-light animate__animated animate__fadeIn" asp-area="" asp-controller="Role" asp-action="Index">Roles</a>
+                        </li>
+                    </ul>
+                    <div class="d-flex justify-content-end">
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="SignOut" method="post" style="display: inline;">
+                                <button type="submit" class="nav-link text-danger btn btn-link animate__animated animate__pulse animate__infinite">
+                                    Log Out
+                                </button>
+                            </form>
+                        </li>
+                        <!-- زر Dark/Light Mode -->
+                        <li class="nav-item">
+                             @* <button id="darkModeToggle" onclick="toggleDarkMode()"> *@
+                             <button id="darkModeToggle" class="btn btn-link text-light"> 
+                                <i id="darkModeIcon" class="fas fa-moon"></i>
+                            </button>
+                        </li>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <script src="~/js/site.js"></script>
+
+    <div class="container">
+        <main role="main" class="pb-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer text-muted" style="background-color: #222; color: white; padding: 30px 0;">
+        <div class="container">
+            <!-- الروابط الرئيسية -->
+            <div class="row">
+                <div class="col-md-4">
+                    <h5>About Us</h5>
+                    <p>Demo2 is a platform for innovative solutions. We strive to deliver high-quality services to help businesses grow.</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white">Home</a></li>
+                        <li><a href="#" class="text-white">Privacy Policy</a></li>
+                        <li><a href="#" class="text-white">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-white">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4">
+                    <h5>Follow Us</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-white"><i class="fab fa-facebook-square"></i> Facebook</a></li>
+                        <li><a href="#" class="text-white"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#" class="text-white"><i class="fab fa-linkedin"></i> LinkedIn</a></li>
+                        <li><a href="#" class="text-white"><i class="fab fa-instagram"></i> Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- الاشتراك في النشرة البريدية -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5>Subscribe to our Newsletter</h5>
+                    <form>
+                        <div class="input-group">
+                            <input type="email" class="form-control" placeholder="Enter your email" aria-label="Email address" aria-describedby="subscribe-button">
+                            <button class="btn btn-primary" type="submit" id="subscribe-button">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- حقوق الملكية -->
+            <div class="row mt-4">
+                <div class="col-12 text-center">
+                    &copy; 2025 Demo2. All rights reserved.
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- تضمين Font Awesome لـ أيقونات التواصل الاجتماعي -->
+    <script src="https://kit.fontawesome.com/a076d05399.js"></script>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("ValidationScript", required: false)
+</body>
+</html>

@@ -1,0 +1,19 @@
+﻿@model EmployeeAddRequest
+@inject IDepartmentServices1 deptService;
+
+@{
+    ViewData["Title"] = "Create";
+    ViewBag.Action = "Create";
+
+    var Departments = new SelectList(await deptService.GetAllAsync(), nameof(DepartmentResponse.Id), nameof(DepartmentResponse.Name));
+}
+
+<h1 class="col-8 my-4">Create Employee</h1>
+
+<partial name="partial/_CreateEditEmployee" />
+
+
+
+@section ValidationScript {
+    <partial name="_ValidationScriptsPartial" />
+}
